@@ -1,0 +1,43 @@
+DROP TABLE IF EXISTS usuarios;
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    nombre VARCHAR(255) NOT NULL,
+    rol VARCHAR(50) NOT NULL
+);
+
+DROP TABLE IF EXISTS productos;
+CREATE TABLE productos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    precio DOUBLE NOT NULL,
+    descripcion TEXT,
+    stock INT DEFAULT 10 NOT NULL
+);
+
+DROP TABLE IF EXISTS arriendos;
+CREATE TABLE arriendos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    precio_por_dia DOUBLE NOT NULL,
+    descripcion TEXT,
+    disponible BOOLEAN DEFAULT TRUE NOT NULL
+);
+
+DROP TABLE IF EXISTS servicios;
+CREATE TABLE servicios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    precio DOUBLE NOT NULL,
+    descripcion TEXT,
+    duracion VARCHAR(100) NOT NULL
+);
+
+DROP TABLE IF EXISTS pedidos;
+CREATE TABLE pedidos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_email VARCHAR(255) NOT NULL,
+    total DOUBLE NOT NULL,
+    fecha TIMESTAMP NOT NULL
+);
